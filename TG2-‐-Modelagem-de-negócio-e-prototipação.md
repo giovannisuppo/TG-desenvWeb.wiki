@@ -46,3 +46,5 @@ A modelagem foi realizada combinando informações dos padrões de análise e do
 - Botões Salvar e Cancelar
 **Objetivo:** Permitir que o administrador cadastre ou atualize produtos no sistema. O botão “Salvar” grava as informações no banco de dados e o “Cancelar” descarta as alterações. 
 
+https://www.figma.com/design/FBCZaGX186gYL0BY9GkPdQ/TG2?node-id=0-1&t=mJns8WYWoBPadx2I-1
+
