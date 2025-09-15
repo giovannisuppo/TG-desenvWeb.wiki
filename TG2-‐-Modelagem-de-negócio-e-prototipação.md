@@ -3,7 +3,6 @@
 ## 1. Modelo de Domínio
 
 ### 1.1 Modelagem de domínio para o projeto
-
 <img width="425" height="576" alt="image" src="https://github.com/user-attachments/assets/411ec332-8b7a-44f1-9c1b-072f7b37d8b4" />
 
 ### 1.2  Como a modelagem foi realizada
