@@ -1,3 +1,5 @@
+# TG1 – Cenário de negócio, concepção do sistema e modelo de caso de uso
+
 ### André Lima - 10410280
 ### Giovanni Suppo - 10438719
 ### Henrique Durão - 10438068
@@ -37,8 +39,8 @@ Será desenvolvido um **Sistema Web de Gestão Comercial** que integrará módul
 ### 2.1 Identificação dos casos de uso por ator
 
 **Ator: Administrador**  
-- Cadastrar/editar/excluir usuários  
-- Cadastrar/editar/excluir produtos  
+- Gerenciar (cadastrar,editar,excluir) usuários  
+- Gerenciar (cadastrar,editar,excluir) produtos  
 - Gerar relatórios gerenciais  
 
 **Ator: Vendedor**  
@@ -57,30 +59,37 @@ Será desenvolvido um **Sistema Web de Gestão Comercial** que integrará módul
 
 ### 2.2 Descrição resumida dos casos de uso
 
-- **Cadastrar Produto**: Administrador insere dados de novos produtos no sistema.  
-- **Registrar Venda**: Vendedor seleciona cliente, produtos e confirma a venda.  
-- **Atualizar Estoque**: Estoquista dá entrada em novos produtos ou baixa estoque.  
-- **Gerar Relatório**: Administrador ou estoquista emite relatórios de vendas e estoque.  
-- **Cadastrar Cliente**: Vendedor registra novos clientes no sistema.  
-- **Consultar Histórico de Compras**: Cliente acessa suas compras realizadas.  
+- **Cadastrar Produto**: O Administrador solicita ao sistema o cadastro de um novo produto, informando seus dados; o sistema valida e registra o produto.
+- **Gerenciar Usuários**: O Administrador solicita ao sistema o cadastro, edição ou exclusão de usuários; o sistema executa a operação conforme permissões.
+- **Gerar Relatório Gerencial**: O Administrador solicita ao sistema relatórios consolidados; o sistema processa e apresenta as informações.
+- **Cadastrar Cliente**: O Vendedor solicita ao sistema o registro de um novo cliente, informando os dados; o sistema valida e armazena.
+- **Registrar Venda**: O Vendedor seleciona cliente e produtos; o sistema calcula o valor total, registra a venda e atualiza o estoque.
+- **Consultar Estoque**: O Vendedor solicita ao sistema a consulta do estoque; o sistema apresenta os dados.
+- **Atualizar Estoque**: O Estoquista solicita ao sistema atualização de entrada ou saída de produtos; o sistema ajusta as quantidades.
+- **Gerar Relatório de Inventário**: O Estoquista solicita ao sistema relatórios de inventário; o sistema processa e exibe.
+- **Consultar Histórico de Compras**: O Cliente acessa seu login e solicita ao sistema o histórico; o sistema apresenta a lista de compras.
 
 ---
 
 ### 2.3 Caso de uso crítico (detalhado): Registrar Venda
 
-**Nome:** Registrar Venda  
-**Ator Primário:** Vendedor  
-**Atores Secundários:** Cliente, Sistema de Estoque  
-**Descrição:** Este caso de uso descreve o processo pelo qual o vendedor realiza a venda de produtos para um cliente, garantindo atualização automática do estoque.  
+**Nome**: Registrar Venda
+**Código**: UC-05
+**Ator Primário**: Vendedor
+**Atores Secundários**: Cliente, Sistema de Estoque
+**Pré-condição**: O cliente deve estar cadastrado no sistema e o produto disponível em estoque.
+**Pós-condição**: Venda registrada, estoque atualizado, comprovante gerado.
+**Pontos de inclusão**: “Cadastrar Cliente” (quando cliente ainda não existir).
+**Pontos de extensão**: “Emitir Relatório de Vendas” (opcional após a venda).
 
-**Fluxo Principal (sucesso):**  
-1. O vendedor acessa o módulo de vendas.  
-2. O vendedor seleciona ou cadastra o cliente.  
-3. O vendedor escolhe os produtos e quantidades desejadas.  
-4. O sistema calcula o valor total da venda.  
-5. O vendedor confirma a venda.  
-6. O sistema atualiza o estoque automaticamente.  
-7. O sistema gera o comprovante da venda.  
+**Fluxo Principal**:
+- O Vendedor acessa o módulo de vendas.
+- O Vendedor seleciona o cliente ou aciona o caso de uso “Cadastrar Cliente”.
+- O Vendedor escolhe os produtos e respectivas quantidades.
+- O Sistema calcula automaticamente o valor total da venda.
+- O Vendedor confirma a venda.
+- O Sistema atualiza o estoque.
+- O Sistema gera o comprovante da venda.
 
 **Fluxo Alternativo:**  
 - 3a. Se o produto não estiver disponível em quantidade suficiente, o sistema notifica o vendedor e sugere ajuste.  
