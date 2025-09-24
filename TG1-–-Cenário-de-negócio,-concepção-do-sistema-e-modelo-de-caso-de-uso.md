@@ -101,8 +101,7 @@ Será desenvolvido um **Sistema Web de Gestão Comercial** que integrará módul
 
 ### 2.4 Diagrama de Caso de Uso (UML)
 
-<img width="412" height="663" alt="image" src="https://github.com/user-attachments/assets/fcf31d16-8d35-4add-9aca-b46f3a6e7801" />
+<img width="403" height="663" alt="image" src="https://github.com/user-attachments/assets/db8e4214-3005-4051-a53e-8c977a8e952d" />
 
-<img width="353" height="327" alt="image" src="https://github.com/user-attachments/assets/cca6e67a-d445-463b-bd71-ca8b1ff7905c" />
-
+<img width="353" height="327" alt="image" src="https://github.com/user-attachments/assets/9d3ebf01-a8d6-48a8-ac47-611a9e2a84c9" />
 
