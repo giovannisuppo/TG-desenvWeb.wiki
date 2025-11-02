@@ -12,7 +12,8 @@ A correta definição dessas responsabilidades é essencial para assegurar que o
 
 O caso de uso selecionado para a representação do diagrama de sequência é o **Agendamento de Consulta**, que constitui o fluxo central do sistema e envolve a interação entre diferentes camadas — interface, aplicação, domínio e infraestrutura. Esse processo demonstra a integração dos componentes de autenticação, validação, agendamento, armazenamento de dados e notificação aos usuários.
 
-![Diagrama de Sequência](imagens/diagrama-sequencia.png)
+<img width="480" height="206" alt="image" src="https://github.com/user-attachments/assets/c145b9f1-e5a9-4cfa-bdd2-67943519eb26" />
+
 
 No fluxo principal, o **Paciente** inicia sessão através do **Aplicativo (Interface)**, que se comunica com o **Serviço de Autenticação** para validar as credenciais do usuário. Após a autenticação bem-sucedida, o paciente solicita o agendamento, informando os dados necessários (data, horário e fisioterapeuta).  
 O **Controller de Agendamento** recebe essa requisição e coordena o processo, acionando o **Serviço de Agendamento**. Este, por sua vez, consulta o **Serviço de Disponibilidade** para verificar se o horário solicitado está livre.  
@@ -28,7 +29,8 @@ Esses padrões definem diretrizes para atribuir responsabilidades de maneira equ
 
 A tabela a seguir apresenta a forma como cada padrão foi aplicado no projeto e o motivo de sua utilização:
 
-![Tabela GRASP](imagens/tabela-grasp.png)
+<img width="441" height="593" alt="image" src="https://github.com/user-attachments/assets/3ac21205-8ada-4148-9ede-d4ad1814fb16" />
+
 
 A aplicação do padrão **Controller** no *Controlador de Agendamento* foi essencial para centralizar a lógica de orquestração do caso de uso, evitando sobrecarga de responsabilidade na interface e garantindo um fluxo de comunicação eficiente entre as camadas.  
 O **Information Expert** foi utilizado para atribuir ao *Serviço de Agendamento* e ao *Serviço de Disponibilidade* o conhecimento necessário sobre horários, fisioterapeutas e regras de negócio relacionadas ao processo de marcação de consultas, assegurando que cada componente possua as informações de que realmente precisa para executar suas tarefas.
