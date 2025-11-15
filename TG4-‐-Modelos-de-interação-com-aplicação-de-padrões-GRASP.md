@@ -1,7 +1,7 @@
 # TG 4 - Diagrama de Sequência e Aplicação de Padrões GRASP
 
 ## Introdução
-Esta seção apresenta o diagrama de sequência de projeto, considerando o caso de uso principal do sistema: **Agendamento de Consulta**, e descreve a aplicação dos padrões **GRASP (General Responsibility Assignment Software Patterns)**.  
+Esta seção apresenta o diagrama de sequência de projeto, considerando o caso de uso principal do sistema: **AGENDAR CONSULTA**, e descreve a aplicação dos padrões **GRASP (General Responsibility Assignment Software Patterns)**.  
 O objetivo é estruturar adequadamente a distribuição de responsabilidades entre os objetos, garantindo uma arquitetura modular, coesa e de baixo acoplamento, de acordo com as boas práticas de Engenharia de Software orientada a objetos.
 
 A correta definição dessas responsabilidades é essencial para assegurar que o sistema de gerenciamento de clínicas de fisioterapia mantenha estabilidade, escalabilidade e facilidade de manutenção ao lidar com operações sensíveis, como o registro de pacientes, o acompanhamento de tratamentos e o controle de agendamentos clínicos.
