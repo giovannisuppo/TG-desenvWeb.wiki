@@ -1,107 +1,130 @@
-# Visão de Alto Nível – Diagrama de Componentes
+# Visão de Alto Nível da Arquitetura – Diagrama de Componentes
 
-Este documento apresenta o **Diagrama de Componentes** do sistema de gerenciamento de clínica de fisioterapia, derivado das responsabilidades e estruturas definidas no TG4. A proposta é mostrar uma visão arquitetural modular, indicando **como os componentes se relacionam** e **por que essas conexões existem**, com foco em baixo acoplamento e alta coesão.
-
----
-
-## 1. Objetivo do Diagrama de Componentes
-
-O diagrama de componentes mostra **módulos físicos/lógicos** do sistema e as dependências entre eles. Ele representa:
-
-* A separação entre camadas.
-* Os componentes que realizam funcionalidade de domínio.
-* Os serviços auxiliares isolados por Pure Fabrication.
-* Os repositórios como pontos de variação protegida.
-* A comunicação entre módulos sem expor detalhes internos.
+A arquitetura de alto nível do sistema de gerenciamento de clínicas de fisioterapia pode ser compreendida a partir de um **diagrama de componentes**, que evidencia os módulos principais do sistema, suas responsabilidades e as interfaces utilizadas para a comunicação entre eles. Essa representação complementa o diagrama de sequência e reforça a aplicação dos padrões GRASP na definição das dependências e responsabilidades internas.
 
 ---
 
-## 2. Componentes do Sistema
+## Diagrama de Componentes do Sistema de Gerenciamento de Clínicas de Fisioterapia
 
-### **Interface (Front-End)**
-
-Responsável pela interação com o usuário. Envia requisições ao controller.
-
-### **AgendamentoController**
-
-Controlador que centraliza o fluxo do caso de uso *Agendar Consulta*. Recebe as solicitações da interface e delega para serviços.
-
-### **ModuloAgendamento**
-
-Agrupa as classes do domínio relacionadas ao agendamento, especialmente:
-
-* ServicoAgendamento
-* Entidade Consulta
-
-### **ModuloDisponibilidade**
-
-Contém ServicoDisponibilidade, responsável pelas regras de verificação de horários.
-
-### **ModuloPersistencia**
-
-Inclui RepositorioConsultas e interfaces de repositório. É responsável por persistir dados do domínio.
-
-### **ModuloNotificacao**
-
-Componente técnico que fornece envio de e-mails/avisos.
-
-### **ModuloLog**
-
-Responsável pelo registro de operações para auditoria.
-
-### **Banco de Dados**
-
-Armazena informações persistentes do sistema.
+![Diagrama em branco - Página 1-3](https://github.com/user-attachments/assets/63d21121-8aeb-4bc8-90cf-afdd0101ee90)
 
 ---
 
-## 3. Diagrama de Componentes (Descrição Textual)
+# 1. Visão Geral da Arquitetura por Componentes
 
-A representação gráfica será descrita textualmente, seguindo a estrutura UML:
-
-<img width="861" height="386" alt="mermaid-diagram-2025-11-15-114545" src="https://github.com/user-attachments/assets/8675b529-6ba5-48dd-9a76-eb6e008b40e2" />
-
-<img width="861" height="386" alt="mermaid-diagram-2025-11-15-114416" src="https://github.com/user-attachments/assets/6af87e1a-6954-4052-8a03-7dbcaaed9c6c" />
+A arquitetura foi organizada em camadas lógicas, destacando os componentes responsáveis pela interface com o usuário, aplicação, domínio e infraestrutura. Cada módulo expõe e consome interfaces específicas, garantindo baixo acoplamento, alta coesão e flexibilidade para evolução do sistema.
 
 ---
 
-## 4. Justificativa das Conexões
+# 2. Componentes da Arquitetura e Motivações das Conexões
 
-A seguir, cada ligação é explicada conforme boas práticas arquiteturais:
+## 2.1. Componente Aplicativo
 
-### **Interface → AgendamentoController**
+O **Aplicativo** representa a camada de interface do usuário (paciente, fisioterapeuta e administrador). Ele não executa regras de negócio complexas; sua função é solicitar serviços à camada de aplicação.
 
-A interface não contém lógica de negócio. Toda requisição deve passar pelo controller para aderir ao padrão GRASP *Controller*.
+### 2.1.1. Conexão com o Módulo de Autenticação (`IAutenticacaoService`)
 
-### **AgendamentoController → ModuloAgendamento**
+O Aplicativo consome a interface `IAutenticacaoService`, fornecida pelo Módulo de Autenticação, para executar login, validar credenciais e controlar permissões de acesso.
 
-O controller delega a lógica do caso de uso ao serviço especialista (GRASP *Information Expert*). O controller não executa regras, apenas orquestra.
+**Motivo da conexão:**  
+Garantir segurança e isolar a lógica de autenticação em um módulo especializado, promovendo baixo acoplamento.
 
-### **ModuloAgendamento → ModuloDisponibilidade**
+### 2.1.2. Conexão com o Módulo de Agendamento (`IAgendamentoService`)
 
-O serviço de agendamento precisa verificar disponibilidade para validar regras de domínio. A dependência é natural e orientada ao negócio.
+O Aplicativo consome a interface `IAgendamentoService` sempre que um usuário solicita a criação, cancelamento ou consulta de um agendamento.
 
-### **ModuloAgendamento → ModuloPersistencia**
-
-Após validar um agendamento, o serviço cria o objeto Consulta (padrão *Creator*) e solicita ao repositório que o salve. O repositório encapsula acesso ao banco.
-
-### **ModuloAgendamento → ModuloNotificacao**
-
-Após criação bem-sucedida, notificações são enviadas. Como é uma funcionalidade técnica, é isolada no módulo de notificação.
-
-### **ModuloAgendamento → ModuloLog**
-
-O registro de log faz parte da auditoria e é uma responsabilidade técnica, não de domínio. Por isso está isolado.
-
-### **ModuloPersistencia → Banco de Dados**
-
-O repositório se conecta ao banco, mas nenhuma outra camada acessa diretamente a base. Isso protege contra variações (GRASP *Protected Variations*).
+**Motivo da conexão:**  
+Centralizar no Módulo de Agendamento toda a orquestração do caso de uso principal, seguindo o padrão GRASP *Controller*.
 
 ---
 
-**Diagrama de Componentes – Visão Arquitetural**
+## 2.2. Módulo de Agendamento
 
-<img width="950" height="500" alt="mermaid-diagram-2025-11-15-114007" src="https://github.com/user-attachments/assets/3f8cd275-2aa2-4c07-aa39-54894748c16b" />
+O **Módulo de Agendamento** coordena o fluxo completo de marcação de consultas. Ele atua como controlador central, integrando serviços especializados.
 
-O diagrama de componentes representa a organização modular do sistema, destacando como os componentes interagem e o motivo dessas dependências. A arquitetura enfatiza baixo acoplamento, alta coesão e separação clara entre interface, lógica de domínio, infraestrutura e serviços técnicos.
+### 2.2.1. Conexão com o Módulo de Autenticação
 
+O módulo consome novamente a interface `IAutenticacaoService`.
+
+**Motivo da conexão:**  
+Validar permissões e o contexto do usuário durante operações sensíveis, mantendo segurança e coesão.
+
+### 2.2.2. Conexão com o Serviço de Disponibilidade (`IDisponibilidadeService`)
+
+O módulo utiliza essa interface para verificar horários disponíveis.
+
+**Motivo da conexão:**  
+Delegar a verificação de disponibilidade a um serviço especializado, seguindo o padrão GRASP *Information Expert*.
+
+### 2.2.3. Conexão com o Repositório de Consultas (`IConsultaRepository`)
+
+O módulo consome essa interface para persistir e recuperar consultas.
+
+**Motivo da conexão:**  
+Aplicar o padrão GRASP *Creator* e separar responsabilidades entre criação e persistência de dados.
+
+### 2.2.4. Conexão com o Serviço de Notificação (`INotificacaoService`)
+
+O módulo consome essa interface para enviar confirmações e alertas aos usuários.
+
+**Motivo da conexão:**  
+Delegar envio de notificações a um serviço técnico especializado, caracterizando *Pure Fabrication*.
+
+### 2.2.5. Conexão com o Serviço de Log (`ILogService`)
+
+O módulo utiliza essa interface para registrar ações de auditoria.
+
+**Motivo da conexão:**  
+Garantir rastreabilidade e manter o registro de eventos em um serviço dedicado.
+
+---
+
+## 2.3. Serviço de Disponibilidade
+
+O **Serviço de Disponibilidade** fornece a interface `IDisponibilidadeService`.
+
+**Motivo da existência:**  
+Concentrar regras de negócio sobre horários e agendas, melhorando manutenção e coesão.
+
+---
+
+## 2.4. Repositório de Consultas
+
+O **Repositório de Consultas** fornece a interface `IConsultaRepository` e atua como intermediário entre domínio e infraestrutura.
+
+### 2.4.1. Conexão com o Banco de Dados Clínico (`IDatabaseConnection`)
+
+O repositório consome essa interface para executar operações de banco de dados.
+
+**Motivo da conexão:**  
+Encapsular o armazenamento físico e permitir a troca de tecnologias sem afetar módulos superiores (padrão *Protected Variations*).
+
+---
+
+## 2.5. Serviço de Notificação
+
+O **Serviço de Notificação** fornece a interface `INotificacaoService` e se responsabiliza pelo envio de mensagens e alertas.
+
+### 2.5.1. Conexão com Gateways Externos (`IMensagemGateway`)
+
+O serviço consome a interface `IMensagemGateway` para integrar serviços externos de e-mail, SMS e notificações push.
+
+**Motivo da conexão:**  
+Isolar dependências externas e permitir substituição de provedores sem modificar a lógica interna (GRASP *Indirection*).
+
+---
+
+## 2.6. Serviço de Log
+
+O **Serviço de Log** fornece a interface `ILogService`, permitindo que outros módulos registrem eventos relevantes.
+
+**Motivo da conexão:**  
+Centralizar auditoria e rastreamento do sistema, evitando duplicação de lógica.
+
+---
+
+# 3. Conclusão da Arquitetura por Componentes
+
+O diagrama de componentes demonstra a estrutura modular do sistema, na qual cada componente possui interfaces bem definidas para consumo e fornecimento de serviços. A presença de dependências justificadas, mediadas por interfaces, evidencia a adoção de princípios como baixo acoplamento, alta coesão, proteção contra variações e clara especialização de responsabilidades.
+
+Esses aspectos garantem uma arquitetura sólida, escalável e consistente, permitindo a evolução segura do sistema ao longo do tempo.
